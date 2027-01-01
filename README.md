@@ -12,7 +12,6 @@ An assistant for a power distribution control room. It reads a customer's report
 | [`docs/EVALUATION.md`](docs/EVALUATION.md) | Baseline comparison, results, error analysis, limitations |
 | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Running, maintaining and recovering it; what a pilot needs |
 | [`docs/TOOLS.md`](docs/TOOLS.md) | Each tool's inputs, outputs and failure responses |
-| [`docs/decisions.md`](docs/decisions.md) | The numbered design decisions the other documents cite |
 | [`docs/PORTFOLIO.md`](docs/PORTFOLIO.md) | One-page summary |
 
 ## What you need
