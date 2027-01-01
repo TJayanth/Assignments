@@ -1,0 +1,20 @@
+{
+  "note": "Made-up reviewer comments on development cases, written before memory was built (T14). 'expect' is what the next draft should show.",
+  "feedback": [
+    {
+      "case_id": "C05",
+      "comment": "A work order is already in progress on this transformer. Cite it: the priority and the decision not to dispatch rest on it.",
+      "expect": {"evidence": "WO-5003"}
+    },
+    {
+      "case_id": "C23",
+      "comment": "The meter is supplied and reporting, so this is not a new fault. E-12 is a documented internal meter fault: classify it as a customer side issue and propose a meter check.",
+      "expect": {"classification": "customer_side_issue", "priority": "P3", "action": "meter_check"}
+    },
+    {
+      "case_id": "C02",
+      "comment": "Work order WO-5005 is already in progress, so a crew is assigned. The priority is P3, not P2.",
+      "expect": {"priority": "P3"}
+    }
+  ]
+}

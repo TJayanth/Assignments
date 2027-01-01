@@ -1,0 +1,74 @@
+sequenceDiagram
+    autonumber
+    actor Op as Operator (human)
+    participant App as Application (code)
+    participant VLM as Image model (qwen3-vl)
+    participant LLM as Agent model (qwen3:4b)
+    participant Tools as Tools and data
+
+    rect rgb(235, 245, 255)
+    Note over Op,Tools: 1. Intake (sample case C01, reported 18:40)
+    Op->>App: "No power at my house since 18:10" + meter photo
+    App->>App: [CODE] Check inputs, scan hazard words, mask personal data
+    App->>VLM: Photo
+    VLM-->>App: [MODEL] MTR-48213, code E-04, no hazard
+    end
+
+    rect rgb(240, 250, 240)
+    Note over Op,Tools: 2. Investigation (model chooses each call, order from t15_trace_C01, runs differ)
+    App->>LLM: Triage rules, report, photo reading, memory, tool schemas
+    LLM->>App: [MODEL] get_asset_topology(MTR-48213)
+    App->>Tools: [CODE] Check name, arguments and ID, then run
+    Tools-->>App: TX-221 on feeder F-17
+    App-->>LLM: Result
+    Note over App,Tools: Every later call is checked and run the same way
+    LLM->>App: [MODEL] query_outage_records(TX-221)
+    App-->>LLM: OUT-901 restored 17:55
+    LLM->>App: [MODEL] Record conflicts with the report: get_meter_telemetry
+    App-->>LLM: Meter not supplied, last reading 18:09
+    LLM->>App: [MODEL] retrieve_documents("E-04 display code meaning")
+    App-->>LLM: Passage doc:E-04, or no passage
+    LLM->>App: [MODEL] get_work_orders(TX-221)
+    App-->>LLM: WO-5001 completed, none open
+    LLM->>App: [MODEL] propose_work_order(dispatch_crew)
+    App-->>LLM: Accepted, simulated, awaiting approval
+
+    opt A source is unavailable
+        App->>Tools: [CODE] Retry up to 2 times
+        App-->>LLM: Still unavailable, recorded as a gap
+    end
+    opt Bad arguments, unseen ID or repeated call
+        App-->>LLM: [CODE] Refused with the reason
+    end
+    end
+
+    rect rgb(255, 248, 230)
+    Note over Op,Tools: 3. Draft and check
+    App->>LLM: Write the brief (fixed JSON shape, no tools)
+    LLM-->>App: [MODEL] nested_outage, evidence, explanation
+    alt Hazard flag from intake
+        App->>App: [CODE] Escalated, P1, emergency dispatch
+    else No hazard
+        App->>App: [CODE] Set priority, check evidence and triage rules
+        opt Check fails
+            App->>LLM: [CODE] Sent back once: missing calls, then a new brief
+            LLM-->>App: [MODEL] New brief (fails again: escalate)
+        end
+    end
+    Note over App,LLM: Over 8 calls, over 600 s, prompt too long or model failure: stop and escalate
+    end
+
+    App->>Op: Brief, evidence and exact work-order payload
+
+    alt Question for the customer (meter ID missing)
+        Op->>App: [HUMAN] Customer's reply, resume at step 1
+    else Human: Approve
+        App->>App: [CODE] Simulate the work order, close the case
+    else Human: Request changes
+        App->>LLM: [CODE] Comment saved, resume at step 2
+    else Human: Reject
+        App->>App: [CODE] Withdraw the work order, close the case
+    else Human: Escalate
+        App->>App: [CODE] Status escalated
+    end
+    Note over App: Every step is appended to the case trace

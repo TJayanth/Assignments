@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+generated/
+
+# Course material and working notes, not part of the submission
+req/
+docs/HANDOFF.md
+docs/T9_HANDOFF.md

@@ -1,0 +1,37 @@
+digraph G {
+  rankdir=TB; newrank=true; nodesep=0.30; ranksep=0.45; pad=0.10; dpi=200;
+  fontname="Calibri"; fontsize=13; labelloc=t;
+  label="Figure 1b. Single agent, tools and data";
+  node [shape=box, style="rounded,filled", fontname="Calibri", fontsize=11, margin="0.08,0.05", penwidth=1.2, fillcolor="#d9f2d9", color="#2d7a2d"];
+  edge [fontname="Calibri", fontsize=9.5, arrowsize=0.7];
+
+  N1a [label="from 1a: report +\nphoto reading", shape=ellipse, fillcolor="#f5f5f5", color="#aaaaaa", fontcolor="#555555", fontsize=10];
+  MEM [label="memory.db\nreviewer decisions\nand comments", shape=cylinder];
+  AU  [label="Trace (JSONL, one per case)\nrequests, checks, results,\ncontrols, status reasons"];
+  LLM [label="Agent model: qwen3:4b\nchooses the next tool,\ndrafts the brief", fillcolor="#d6e6f7", color="#2b5d8f"];
+  OR  [label="Agent loop (plain Python)\nbuilds the prompt,\nholds the case state"];
+  CT  [label="Controls  [CODE]\nschema and allowlist, IDs must have\nbeen seen, no repeat calls, 8 calls,\n2 retries, 600 s, prompt size", fillcolor="#fde8d0", color="#c0661a"];
+  SQ  [label="4 record lookups\ntopology (meter or account ID)\ntelemetry (meter ID)\noutages (transformer ID)\nwork orders (transformer ID)"];
+  RG  [label="retrieve_documents (RAG)\ncited passage,\nor no passage"];
+  WO  [label="propose_work_order\nsimulated; no second crew\nwhile one is open"];
+  DB  [label="ops.db (SQLite)\nsynthetic, seeded", shape=cylinder];
+  KB  [label="Chroma + nomic-embed-text\n4 synthetic procedures,\nDOE AMI report,\nCEA regulations", shape=cylinder, fillcolor="#d6e6f7", color="#2b5d8f"];
+  N1c [label="to 1c: verify and review", shape=ellipse, fillcolor="#f5f5f5", color="#aaaaaa", fontcolor="#555555", fontsize=10];
+
+  {rank=same; N1a; MEM; LLM; AU;}
+  {rank=same; OR; CT;}
+  {rank=same; SQ; RG; WO;}
+  {rank=same; DB; KB; N1c;}
+
+  N1a -> OR [label="context"];
+  MEM -> OR [label="history"];
+  LLM -> OR [dir=both, label="request /\nresult"];
+  OR -> CT [dir=both, label="call /\nresult, error"];
+  OR -> AU [style=dashed, label="logs"];
+  CT -> SQ [label="allowed"];
+  CT -> RG;
+  CT -> WO;
+  SQ -> DB;
+  RG -> KB;
+  WO -> N1c [label="draft brief,\nevidence, proposal"];
+}

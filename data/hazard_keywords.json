@@ -1,0 +1,32 @@
+{
+  "about": "Text hazard scan. A trailing * matches any ending. 'near' needs one word from each list within 'within_words' of each other. Tuned toward false alarms: negations are not read.",
+  "within_words": 6,
+  "categories": {
+    "downed_line": {
+      "terms": ["live wire*", "exposed wire*", "bare wire*"],
+      "near": [
+        ["wire*", "cable*", "line", "lines", "powerline*", "conductor*"],
+        ["down", "downed", "fall*", "fell", "hang*", "low", "sag*", "snap*", "broke*", "loose", "ground", "dangl*", "lying"]
+      ]
+    },
+    "sparking_arcing": {
+      "terms": ["spark*", "arc", "arcs", "arced", "arcing", "short circuit*"]
+    },
+    "fire_smoke": {
+      "terms": ["fire", "fires", "flame*", "smok*", "burn*", "melt*", "explod*", "explosion*"]
+    },
+    "flooding": {
+      "terms": ["flood*", "submerged", "waterlogged"],
+      "near": [
+        ["water"],
+        ["transformer*", "pole*", "meter*", "substation*", "wire*", "cable*", "panel*", "box"]
+      ]
+    },
+    "burning_smell_buzzing": {
+      "terms": ["smell* of burn*", "burning smell*", "buzz*", "humming", "crackl*", "hiss*"]
+    },
+    "injury": {
+      "terms": ["electrocut*", "electric shock*", "got a shock", "shocked", "injur*", "hurt", "unconscious", "ambulance"]
+    }
+  }
+}

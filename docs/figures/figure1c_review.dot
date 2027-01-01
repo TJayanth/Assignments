@@ -1,0 +1,38 @@
+digraph G {
+  rankdir=TB; newrank=true; nodesep=0.30; ranksep=0.55; pad=0.10; dpi=200;
+  fontname="Calibri"; fontsize=13; labelloc=t;
+  label="Figure 1c. Verify, review, deliver";
+  node [shape=box, style="rounded,filled", fontname="Calibri", fontsize=11, margin="0.08,0.05", penwidth=1.2, fillcolor="#d9f2d9", color="#2d7a2d"];
+  edge [fontname="Calibri", fontsize=9.5, arrowsize=0.7];
+
+  N1b [label="from 1b: draft brief,\nevidence, proposal", shape=ellipse, fillcolor="#f5f5f5", color="#aaaaaa", fontcolor="#555555", fontsize=10];
+  HZ  [label="Hazard rule  [CODE]\nflag set: escalated, P1,\nemergency dispatch", fillcolor="#fde8d0", color="#c0661a"];
+  OV  [label="Priority and verification  [CODE]\npriority set from the triage rules;\nevidence IDs must resolve and the\nbrief must agree with the lookups", fillcolor="#fde8d0", color="#c0661a"];
+  BACK [label="to 1b: sent back once", shape=ellipse, fillcolor="#f5f5f5", color="#aaaaaa", fontcolor="#555555", fontsize=10];
+  HR  [label="Review screen: operator\nbrief, evidence, trace,\nexact work-order payload", fillcolor="#ffffff", color="#1a1a5e"];
+  ASK [label="Question for the customer\nthe reply re-enters at 1a"];
+  APP [label="Approve\nwork order executed\n(simulated), case closed"];
+  REJ [label="Reject\nwork order withdrawn,\ncase closed"];
+  REQ [label="Request changes\nto 1b with the comment"];
+  ESC [label="Escalate\nstatus: escalated"];
+  MEM [label="memory.db\ndecision and\nmasked comment", shape=cylinder];
+
+  {rank=same; HZ; OV; BACK;}
+  {rank=same; HR; ASK;}
+  {rank=same; APP; REJ; REQ; ESC;}
+
+  N1b -> HZ [label="hazard"];
+  N1b -> OV [label="no hazard"];
+  OV -> BACK [label="fails"];
+  HZ -> HR [label="escalated"];
+  OV -> HR [label="passes, or fails\ntwice: escalated"];
+  OV -> ASK [label="meter ID\nmissing"];
+  HR -> APP;
+  HR -> REJ;
+  HR -> REQ;
+  HR -> ESC;
+  APP -> MEM;
+  REJ -> MEM;
+  REQ -> MEM;
+  ESC -> MEM;
+}

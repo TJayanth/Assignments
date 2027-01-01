@@ -1,0 +1,7 @@
+T17 experiment, run before the fix: the agent on C11 to C14 with the priority field removed from get_work_orders results.
+Columns: case, turn, final status, class, priority, failed checks. Expected: awaiting_review, known_outage, P3.
+
+C11 report escalated known_outage P2 ['The priority is P3. P2 is for supply lost with no crew assigned, or a source that is unavailable.']
+C12 report escalated known_outage P2 ['The priority is P3. P2 is for supply lost with no crew assigned, or a source that is unavailable.']
+C13 report escalated known_outage P2 ['The priority is P3. P2 is for supply lost with no crew assigned, or a source that is unavailable.']
+C14 report escalated known_outage P2 ['The priority is P3. P2 is for supply lost with no crew assigned, or a source that is unavailable.']

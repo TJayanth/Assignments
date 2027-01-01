@@ -1,0 +1,9 @@
+# Settings another installation may need to change. Read once, at start-up.
+# The measured results in docs/EVALUATION.md apply to these values only.
+
+# Reports, photos and record data are sent to this server. Keep it on a machine you control.
+ollama_url = "http://localhost:11434"
+
+agent_model = "qwen3:4b"           # tool loop and brief
+image_model = "qwen3-vl:4b"        # photo reading, and the baseline
+embed_model = "nomic-embed-text"   # rebuild the index after changing it

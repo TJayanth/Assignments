@@ -1,0 +1,40 @@
+digraph G {
+  rankdir=TB; newrank=true; nodesep=0.30; ranksep=0.40; pad=0.10; dpi=200;
+  fontname="Calibri"; fontsize=13; labelloc=t;
+  label="Figure 1a. Intake and interpretation";
+  node [shape=box, style="rounded,filled", fontname="Calibri", fontsize=11, margin="0.08,0.05", penwidth=1.2, fillcolor="#d9f2d9", color="#2d7a2d"];
+  edge [fontname="Calibri", fontsize=9.5, arrowsize=0.7];
+
+  U    [label="Control-room operator\nreport text, time,\naccount ID and photo (optional)", fillcolor="#ffffff", color="#1a1a5e"];
+  UI   [label="Gradio screen"];
+  VAL  [label="Input checks  [CODE]\ntext up to 2,000 characters,\ntime and account ID format,\nPNG or JPEG up to 10 MB", fillcolor="#fde8d0", color="#c0661a"];
+  IM   [label="Image pre-step: qwen3-vl:4b\nmeter ID, display code,\nsupply status, hazard,\nconfidence (one retry)", fillcolor="#d6e6f7", color="#2b5d8f"];
+  HZ   [label="Hazard check  [CODE]\nwords in the report as typed\nOR hazard seen in the photo", fillcolor="#fde8d0", color="#c0661a"];
+  MASK [label="Masking  [CODE]\nphone, email,\nnames after a cue", fillcolor="#fde8d0", color="#c0661a"];
+  CS   [label="Case state (state.json)\nmasked report, photo copy,\nphoto reading, hazard flag"];
+  N1b  [label="to 1b: agent", shape=ellipse, fillcolor="#f5f5f5", color="#aaaaaa", fontcolor="#555555", fontsize=10];
+
+  {rank=same; U; UI; VAL;}
+  {rank=same; MASK; HZ; IM;}
+
+  U -> UI [label="report"];
+  UI -> VAL;
+  VAL -> MASK [label="text"];
+  VAL -> HZ [label="text"];
+  VAL -> IM [label="photo"];
+  IM -> HZ [label="hazard"];
+  MASK -> CS [label="masked text"];
+  HZ -> CS [label="flag"];
+  IM -> CS [label="observations"];
+  CS -> N1b [label="report + photo reading"];
+
+  LEG [shape=plaintext, style="", margin=0, label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="5" CELLPADDING="3">
+    <TR>
+      <TD BGCOLOR="#d9f2d9" COLOR="#2d7a2d"><FONT POINT-SIZE="9">Implemented by me</FONT></TD>
+      <TD BGCOLOR="#d6e6f7" COLOR="#2b5d8f"><FONT POINT-SIZE="9">Reused model or library</FONT></TD>
+      <TD BGCOLOR="#fde8d0" COLOR="#c0661a"><FONT POINT-SIZE="9">Rule in code (mine)</FONT></TD>
+      <TD BGCOLOR="#ffffff" COLOR="#1a1a5e"><FONT POINT-SIZE="9">Human</FONT></TD>
+    </TR></TABLE>>];
+  N1b -> LEG [style=invis];
+}
